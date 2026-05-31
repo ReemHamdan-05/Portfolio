@@ -1,0 +1,572 @@
+/* ===== Loader Overlay ===== */
+.loader-wrapper{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+
+    background:rgba(0,0,0,0.4); /* شفافية */
+    backdrop-filter:blur(8px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+
+    transition:opacity 0.6s ease;
+}
+
+/* Loader content */
+.loader-box{
+    text-align:center;
+    color:white;
+}
+
+/* Spinner */
+.loader{
+    width:70px;
+    height:70px;
+    border:7px solid rgba(255,255,255,0.2);
+    border-top:6px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto;
+}
+
+@keyframes spin{
+    100%{ transform:rotate(360deg); }
+}
+
+/* Hide animation */
+.loader-hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.loader-wrapper p{
+    margin-top:15px;
+    font-size:1.2rem;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}   
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ========================= */
+/* Background Video */
+/* ========================= */
+
+.bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* Dark Overlay */
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* ========================= */
+/* First Section */
+/* ========================= */
+
+.first-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    padding:40px;
+}
+
+/* Text Content */
+
+.content{
+    z-index:2;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+h3{
+    font-size:2rem;
+    color:#f1f1f1;
+}
+
+/* Profile Image */
+
+.my-pic{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid rgba(255,255,255,0.7);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ========================= */
+/* Second Section */
+/* ========================= */
+
+.second-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
+
+/* About Card */
+
+.about-card{
+    width:90%;
+    max-width:900px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:50px;
+    color:white;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    transition:0.4s ease;
+}
+
+.about-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 40px rgba(0,0,0,0.4);
+}
+
+.about-card h2{
+    font-size:2.5rem;
+    margin-bottom:25px;
+    position:relative;
+}
+
+.about-card h2::after{
+    content:"";
+    width:80px;
+    height:4px;
+    background:white;
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    border-radius:10px;
+}
+
+.about-card p{
+    font-size:1.1rem;
+    line-height:1.9;
+    color:#f1f1f1;
+    margin-bottom:30px;
+}
+
+/* ========================= */
+/* Skills */
+/* ========================= */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:35px;
+}
+
+.skills span{
+    padding:12px 20px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:30px;
+    font-size:0.95rem;
+    transition:0.3s;
+}
+
+.skills span:hover{
+    background:white;
+    color:black;
+    transform:scale(1.05);
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media (max-width:900px){
+
+    .first-section{
+        gap:30px;
+    }
+
+    h1{
+        font-size:3rem;
+    }
+
+    h3{
+        font-size:1.5rem;
+    }
+
+    .my-pic{
+        width:220px;
+        height:220px;
+    }
+}
+
+@media (max-width:600px){
+
+    .first-section{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    h1{
+        font-size:2.2rem;
+    }
+
+    h3{
+        font-size:1.2rem;
+    }
+
+    .my-pic{
+        width:170px;
+        height:170px;
+    }
+
+    .about-card{
+        padding:35px 25px;
+    }
+
+    .about-card h2{
+        font-size:2rem;
+    }
+
+    .about-card p{
+        font-size:1rem;
+    }
+
+    .skills{
+        justify-content:center;
+    }
+
+    .skills span{
+        font-size:0.85rem;
+        padding:10px 16px;
+    }
+}
+
+/* ========================= */
+/* Third Section - Projects */
+/* ========================= */
+
+.third-section{
+    min-height:100vh;
+    padding:80px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.third-section h2{
+    font-size:3rem;
+    margin-bottom:60px;
+    position:relative;
+}
+
+.third-section h2::after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:4px;
+    background:white;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-15px;
+    border-radius:10px;
+}
+.third-section h4{
+    font-size:1rem;
+    color:#f1f1f1;
+    margin-bottom:40px;
+    margin-top:-20px;
+}
+
+/* ========================= */
+/* Projects Container */
+/* ========================= */
+
+.projects-container{
+    width:100%;
+    max-width:1200px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:30px;
+}
+
+/* ========================= */
+/* Project Card */
+/* ========================= */
+
+.project-card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:25px;
+
+    padding:35px 30px;
+
+    transition:0.4s ease;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.25);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* Glow Effect */
+
+.project-card::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+
+    transform:rotate(25deg);
+
+    transition:0.8s;
+}
+
+.project-card:hover::before{
+    left:100%;
+}
+
+/* Hover */
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Titles */
+
+.project-card h3{
+    font-size:1.6rem;
+    margin-bottom:20px;
+}
+
+/* Paragraph */
+
+.project-card p{
+    color:#f1f1f1;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* Button */
+
+.project-card a{
+    display:inline-block;
+    padding:12px 25px;
+
+    background:white;
+    color:black;
+
+    text-decoration:none;
+    border-radius:30px;
+
+    font-weight:bold;
+
+    transition:0.3s ease;
+
+    margin-bottom:10px;
+}
+
+.project-card a:hover{
+    background:transparent;
+    color:white;
+    border:1px solid white;
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media(max-width:768px){
+
+    .third-section{
+        padding:60px 20px;
+    }
+
+    .third-section h2{
+        font-size:2.3rem;
+    }
+
+    .project-card{
+        padding:30px 22px;
+    }
+
+    .project-card h3{
+        font-size:1.4rem;
+    }
+}
+
+/* ========================= */
+/* Contact Section - Split Style */
+/* ========================= */
+
+.contact-section{
+    min-height:100vh;
+    padding:80px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.contact-section h2{
+    font-size:3rem;
+    margin-bottom:50px;
+    position:relative;
+}
+
+.contact-section h2::after{
+    content:"";
+    width:80px;
+    height:4px;
+    background:white;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-12px;
+    border-radius:10px;
+}
+
+/* ========================= */
+/* Container */
+/* ========================= */
+
+.contact-container{
+    width:100%;
+    max-width:900px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* ========================= */
+/* Card (New Split Look) */
+/* ========================= */
+
+.contact-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 25px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid rgba(255,255,255,0.15);
+
+    transition:0.3s ease;
+}
+
+.contact-card:first-child{
+    border-top:1px solid rgba(255,255,255,0.15);
+}
+
+/* Hover highlight */
+.contact-card:hover{
+    background:rgba(255,255,255,0.12);
+    padding-left:35px;
+}
+
+/* Titles */
+.contact-card h3{
+    font-size:1.2rem;
+    min-width:120px;
+}
+
+/* Text */
+.contact-card p{
+    flex:1;
+    color:#f1f1f1;
+    margin-left:20px;
+    word-break:break-word;
+}
+
+/* Links */
+.contact-card a{
+    padding:10px 18px;
+    background:white;
+    color:black;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.contact-card a:hover{
+    background:transparent;
+    color:white;
+    border:1px solid white;
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media(max-width:700px){
+
+    .contact-card{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+
+    .contact-card p{
+        margin-left:0;
+    }
+}
